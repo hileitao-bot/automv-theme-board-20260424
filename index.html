@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoMV Theme Board 2026-04-24</title>
+  <style>
+    @font-face {
+      font-family: "ThemeNotoSans";
+      src: url("https://lickmv.com/static/lyric-v1-kit/fonts-subset/NotoSansSC-LyricCore-v1.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "ThemeNotoSerif";
+      src: url("https://lickmv.com/static/lyric-v1-kit/fonts-subset/NotoSerifSC-LyricCore-v1.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "ThemeWenKai";
+      src: url("https://lickmv.com/static/lyric-v1-kit/fonts-subset/LXGWWenKai-LyricCore-v1.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "ThemeBrush";
+      src: url("https://lickmv.com/static/lyric-v1-kit/fonts-subset/MaShanZheng-LyricCore-v1.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "ThemeQingKe";
+      src: url("https://lickmv.com/static/lyric-v1-kit/fonts-subset/ZCOOLQingKeHuangYou-LyricCore-v1.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "ThemeXiaoWei";
+      src: url("https://lickmv.com/static/lyric-v1-kit/fonts-subset/ZCOOLXiaoWei-LyricCore-v1.ttf") format("truetype");
+    }
+
+    :root {
+      --bg: #f5f1e8;
+      --panel: rgba(255, 252, 247, 0.92);
+      --line: rgba(53, 43, 28, 0.12);
+      --ink: #20170f;
+      --muted: #6d6256;
+      --accent: #9b4d19;
+      --shadow: 0 18px 50px rgba(32, 23, 15, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(255, 208, 155, 0.45), transparent 28%),
+        radial-gradient(circle at 88% 12%, rgba(166, 196, 255, 0.35), transparent 24%),
+        linear-gradient(180deg, #f9f4eb 0%, #f1eadf 100%);
+      min-height: 100vh;
+    }
+
+    .page {
+      width: min(1320px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    .hero {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .eyebrow {
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 58px);
+      line-height: 0.96;
+    }
+
+    .hero p {
+      max-width: 860px;
+      margin: 16px 0 0;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .note {
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .card {
+      overflow: hidden;
+      border-radius: 26px;
+      border: 1px solid rgba(28, 24, 18, 0.08);
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: var(--shadow);
+    }
+
+    .cover {
+      position: relative;
+      min-height: 360px;
+      padding: 18px;
+      display: flex;
+      align-items: flex-end;
+      background-size: cover;
+      background-position: center;
+      isolation: isolate;
+    }
+
+    .cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.7) 100%);
+      z-index: -1;
+    }
+
+    .sample {
+      width: 100%;
+      padding: 18px 16px 14px;
+      border-radius: 18px;
+      background: rgba(14, 12, 10, 0.34);
+      backdrop-filter: blur(10px);
+      color: #fffdf7;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .sample .line-main {
+      font-size: 28px;
+      line-height: 1.24;
+      margin-bottom: 4px;
+    }
+
+    .sample .line-sub {
+      font-size: 14px;
+      opacity: 0.82;
+      letter-spacing: 0.04em;
+    }
+
+    .meta {
+      padding: 18px;
+    }
+
+    .topline {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .pair {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .vibe {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+      min-height: 46px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 248, 240, 0.84);
+      font-size: 12px;
+      color: #5b4a3c;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 10px;
+      padding: 9px 0;
+      border-top: 1px dashed rgba(40, 28, 18, 0.12);
+      font-size: 13px;
+    }
+
+    .label {
+      color: var(--muted);
+    }
+
+    .value {
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .thumb {
+      display: block;
+      margin-top: 14px;
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid rgba(40, 28, 18, 0.08);
+    }
+
+    .footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: min(100vw, calc(100vw - 20px));
+        padding-top: 18px;
+      }
+      .hero {
+        padding: 20px;
+        border-radius: 22px;
+      }
+      .cover {
+        min-height: 320px;
+      }
+      .sample .line-main {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">AutoMV Theme System V1</div>
+      <h1>主题在线预览板</h1>
+      <p>
+        这页用于先在线确认本轮主题方向。它展示的是当前已落地的主题家族、字体资产、转场关键词和照片运动关键词。
+        真实 App 内的动态切换与字幕出场已经同步进当前重构版 iOS fallback 渲染器，但那部分仍需要新包或 TestFlight 才能看完整效果。
+      </p>
+      <div class="notes">
+        <div class="note">你现在可以先在线判断：每个主题的气质是否拉开、字体是否够好看、组合是否适合继续上新。</div>
+        <div class="note">本页封面图、歌词预览图、字体文件都直接引用线上静态资源，不依赖本次坏掉的 repo 集成 preview。</div>
+        <div class="note">如果你确认方向没问题，我下一步就该把这套主题对应的新 iOS 包发给你，去看真实转场和字幕动效。</div>
+      </div>
+    </section>
+
+    <section class="grid" id="theme-grid"></section>
+
+    <p class="footer">
+      提示：这不是最终 App 交互预览，而是“主题家族看板”。这里确认的是主题分化、字体体系、素材方向和命名规范。
+      真正的“照片怎么切、字幕怎么动”，已经进入 iOS 渲染代码，需要新包验证。
+    </p>
+  </main>
+
+  <script>
+    const themes = [
+      {
+        title: "电影清晰",
+        pair: "浮光",
+        vibe: "干净稳定的电影字幕感，适合情绪克制、画面高级的歌。",
+        cover: "https://lickmv.com/static/lyric-v1-kit/previews/stylepacks/style_cinematic_clear_free.jpg",
+        square: "https://lickmv.com/static/lyric-v1-kit/previews/lyric-templates/lyric_fuguang_square.jpg",
+        fontLabel: "思源黑体",
+        fontFamily: "ThemeNotoSans",
+        sample: "风吹过时 你还站在光里",
+        motion: "kenburns_cinematic",
+        transition: "cross_dissolve_soft",
+        lyric: "char_ltr / soft",
+        tags: ["电影", "干净", "稳定"]
+      },
+      {
+        title: "轻氧旅拍",
+        pair: "晨岚",
+        vibe: "更轻盈的漂移和上滑感，配文楷后有一点旅行手账味道。",
+        cover: "https://lickmv.com/static/lyric-v1-kit/previews/stylepacks/style_travel_breeze_free.jpg",
+        square: "https://lickmv.com/static/lyric-v1-kit/previews/lyric-templates/lyric_chenlan_square.jpg",
+        fontLabel: "霞鹜文楷",
+        fontFamily: "ThemeWenKai",
+        sample: "沿着风去看 海面慢慢发亮",
+        motion: "breeze_drift_pan",
+        transition: "slide_right_soft",
+        lyric: "float_scroll_up / word_fill",
+        tags: ["旅拍", "轻盈", "通透"]
+      },
+      {
+        title: "复古胶片",
+        pair: "旧影",
+        vibe: "镜头更抖、更近、更旧，宋体和打字机节奏一起拉出胶片时代感。",
+        cover: "https://lickmv.com/static/lyric-v1-kit/previews/stylepacks/style_retro_film_free.jpg",
+        square: "https://lickmv.com/static/lyric-v1-kit/previews/lyric-templates/lyric_jiuying_square.jpg",
+        fontLabel: "思源宋体",
+        fontFamily: "ThemeNotoSerif",
+        sample: "旧唱针落下时 夜色也开始泛黄",
+        motion: "film_handheld_jitter",
+        transition: "burn_flash",
+        lyric: "typewriter_soft / word_fill",
+        tags: ["胶片", "颗粒", "旧电影"]
+      },
+      {
+        title: "月光流行",
+        pair: "星野",
+        vibe: "更偏柔光、夜色、悬浮感，字体也从黑体切成更有辨识度的小薇体。",
+        cover: "https://lickmv.com/static/lyric-v1-kit/previews/stylepacks/style_moonlight_pop_free.jpg",
+        square: "https://lickmv.com/static/lyric-v1-kit/previews/lyric-templates/lyric_xingye_square.jpg",
+        fontLabel: "站酷小薇体",
+        fontFamily: "ThemeXiaoWei",
+        sample: "月亮低下来 像一首还没唱完的歌",
+        motion: "orbit_moonlight",
+        transition: "dreamy_glow_blur",
+        lyric: "glow_float_up / moon_pulse",
+        tags: ["夜色", "柔光", "悬浮"]
+      },
+      {
+        title: "青春手账",
+        pair: "纸笺",
+        vibe: "不是普通白字，而是偏纸张、手写、翻页、日记感的少女系组合。",
+        cover: "https://lickmv.com/static/lyric-v1-kit/previews/stylepacks/style_youth_diary_free.jpg",
+        square: "https://lickmv.com/static/lyric-v1-kit/previews/lyric-templates/lyric_zhijian_square.jpg",
+        fontLabel: "霞鹜文楷",
+        fontFamily: "ThemeWenKai",
+        sample: "把今天写进纸页里 也把你写进去",
+        motion: "polaroid_sway",
+        transition: "page_peel_down",
+        lyric: "handwrite_reveal / word_fill",
+        tags: ["手账", "纸感", "青春"]
+      },
+      {
+        title: "城市夜行",
+        pair: "夜航",
+        vibe: "速度感和夜景霓虹都更强，不再是泛用型切图，适合电子和都会感。",
+        cover: "https://lickmv.com/static/lyric-v1-kit/previews/stylepacks/style_city_night_free.jpg",
+        square: "https://lickmv.com/static/lyric-v1-kit/previews/lyric-templates/lyric_yehang_square.jpg",
+        fontLabel: "思源黑体",
+        fontFamily: "ThemeNotoSans",
+        sample: "车灯掠过以后 心跳才跟上城市",
+        motion: "city_handheld_rush",
+        transition: "motion_blur_cut_left",
+        lyric: "flicker_pulse / beatReactive",
+        tags: ["夜景", "电子", "速度"]
+      },
+      {
+        title: "国风水墨",
+        pair: "墨吟",
+        vibe: "用毛笔体和水墨展开节奏拉出明显的书卷感，和前面所有现代题材都分开了。",
+        cover: "https://lickmv.com/static/lyric-v1-kit/previews/stylepacks/style_ink_poem_free.jpg",
+        square: "https://lickmv.com/static/lyric-v1-kit/previews/lyric-templates/lyric_moyin_square.jpg",
+        fontLabel: "马善政毛笔体",
+        fontFamily: "ThemeBrush",
+        sample: "一笔山河落下 江水也跟着慢了",
+        motion: "scroll_unfold_ink",
+        transition: "ink_dip",
+        lyric: "ink_fade_in / word_fill",
+        tags: ["国风", "书卷", "水墨"]
+      },
+      {
+        title: "霓虹脉冲",
+        pair: "霓歌",
+        vibe: "这套就是要更炸，黄油体和脉冲切换在夜店、电音、强节拍场景里辨识度最高。",
+        cover: "https://lickmv.com/static/lyric-v1-kit/previews/stylepacks/style_neon_pulse_pro.jpg",
+        square: "https://lickmv.com/static/lyric-v1-kit/previews/lyric-templates/lyric_nige_square.jpg",
+        fontLabel: "站酷庆科黄油体",
+        fontFamily: "ThemeQingKe",
+        sample: "霓虹一亮起来 人群就开始发热",
+        motion: "neon_parallax_pop",
+        transition: "beat_zoom_cut",
+        lyric: "neon_pop_in / strong_pulse",
+        tags: ["霓虹", "电音", "脉冲"]
+      },
+      {
+        title: "漫画冲击",
+        pair: "潮汐",
+        vibe: "不是普通强转场，而是有撞击、爆点、切感，适合情绪高点和燃点句子。",
+        cover: "https://lickmv.com/static/lyric-v1-kit/previews/stylepacks/style_manga_impact_pro.jpg",
+        square: "https://lickmv.com/static/lyric-v1-kit/previews/lyric-templates/lyric_chaoxi_square.jpg",
+        fontLabel: "站酷庆科黄油体",
+        fontFamily: "ThemeQingKe",
+        sample: "海浪撞上来那一刻 所有话都变成巨响",
+        motion: "impact_shake_zoom",
+        transition: "smash_cut_left",
+        lyric: "impact_pop / impact_pulse",
+        tags: ["漫画", "撞击", "爆点"]
+      },
+      {
+        title: "梦核迷雾",
+        pair: "雾梦",
+        vibe: "慢、柔、漂、雾，是另一种和月光流行不同的梦境方向，更偏朦胧与留白。",
+        cover: "https://lickmv.com/static/lyric-v1-kit/previews/stylepacks/style_dream_haze_pro.jpg",
+        square: "https://lickmv.com/static/lyric-v1-kit/previews/lyric-templates/lyric_wumeng_square.jpg",
+        fontLabel: "思源宋体",
+        fontFamily: "ThemeNotoSerif",
+        sample: "雾把世界放轻了 连呼吸都像漂起来",
+        motion: "dream_float_pullout",
+        transition: "mist_blur_crossfade",
+        lyric: "breath_glow_in / soft_pulse",
+        tags: ["梦核", "雾化", "漂浮"]
+      }
+    ];
+
+    const grid = document.getElementById("theme-grid");
+
+    grid.innerHTML = themes.map(theme => `
+      <article class="card">
+        <div class="cover" style="background-image:url('${theme.cover}')">
+          <div class="sample">
+            <div class="line-main" style="font-family:${theme.fontFamily}">${theme.sample}</div>
+            <div class="line-sub">${theme.fontLabel} / ${theme.pair}</div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="topline">
+            <div class="title">${theme.title}</div>
+            <div class="pair">歌词模板<br>${theme.pair}</div>
+          </div>
+          <p class="vibe">${theme.vibe}</p>
+          <div class="chips">
+            ${theme.tags.map(tag => `<span class="chip">${tag}</span>`).join("")}
+          </div>
+          <div class="row"><div class="label">照片运动</div><div class="value">${theme.motion}</div></div>
+          <div class="row"><div class="label">转场</div><div class="value">${theme.transition}</div></div>
+          <div class="row"><div class="label">歌词效果</div><div class="value">${theme.lyric}</div></div>
+          <div class="row"><div class="label">字体</div><div class="value">${theme.fontLabel}</div></div>
+          <img class="thumb" src="${theme.square}" alt="${theme.pair}">
+        </div>
+      </article>
+    `).join("");
+  </script>
+</body>
+</html>
